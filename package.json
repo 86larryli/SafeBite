@@ -1,0 +1,40 @@
+{
+  "name": "safebite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that shows a restaurant's health inspection result on its Google Maps listing.",
+  "license": "MIT",
+  "author": "Larry Li <86larryli@gmail.com>",
+  "homepage": "https://github.com/86larryli/SafeBite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/86larryli/SafeBite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/86larryli/SafeBite/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "health-inspection",
+    "restaurants",
+    "google-maps",
+    "food-safety"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:ci": "playwright test --grep-invert \"live:\"",
+    "lint": "eslint .",
+    "icons": "node tools/generate-icons.js",
+    "package": "rm -rf dist && mkdir -p dist && cd extension && zip -r -X ../dist/safebite.zip . -x '.DS_Store' '*/.DS_Store' '_metadata/*'"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.61.1",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0"
+  }
+}

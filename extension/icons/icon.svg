@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- SafeBite placeholder mark: a shield (safety) with a check, on brand teal.
+       Geometry-only (no fonts) so it rasterizes identically anywhere.
+       Swap this SVG and run `npm run icons` to rebrand. -->
+  <rect width="128" height="128" rx="28" fill="#0891b2"/>
+  <path d="M64 22 L98 34 V64 Q98 92 64 106 Q30 92 30 64 V34 Z" fill="#ffffff"/>
+  <path d="M48 64 L59 75 L82 50" fill="none" stroke="#0891b2" stroke-width="9"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

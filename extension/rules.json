@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "origin", "operation": "set", "value": "https://smcehs.my.site.com" },
+        { "header": "referer", "operation": "set", "value": "https://smcehs.my.site.com/s/inspection-report-search?language=en_US" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||smcehs.my.site.com/s/sfsites/aura",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  }
+]

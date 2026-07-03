@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build / packaging output
+dist/
+# Chrome-generated when loading the DNR ruleset unpacked
+extension/_metadata/
+_metadata/
+
+# Test artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Tooling / recon scratch
+.playwright-mcp/
+*-raw.json
+
+# Local env & secrets
+.env
+.env.*
+*.local
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

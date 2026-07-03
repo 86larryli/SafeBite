@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "SafeBite",
+  "version": "0.1.0",
+  "description": "See a restaurant's health inspection result right on its Google Maps listing.",
+  "homepage_url": "https://github.com/86larryli/SafeBite",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "SafeBite — open a restaurant on Google Maps to see its health inspection"
+  },
+  "permissions": [
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://data.sccgov.org/*",
+    "https://data.sfgov.org/*",
+    "https://smcehs.my.site.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_sanmateo",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps/*",
+        "https://*.google.com/maps/*"
+      ],
+      "js": ["identity.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

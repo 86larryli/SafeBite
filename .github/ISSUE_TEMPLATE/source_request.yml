@@ -1,0 +1,47 @@
+name: New county / Source request
+description: Ask for support for a county SafeBite doesn't cover yet
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SafeBite reads each county's inspection data via a **Source**. Use this to
+        request a new county (or report that a restaurant shows "not covered yet").
+  - type: input
+    id: county
+    attributes:
+      label: County / jurisdiction
+      description: e.g. Alameda County, Contra Costa County…
+    validations:
+      required: true
+  - type: input
+    id: data-source
+    attributes:
+      label: Data source URL
+      description: The county's inspection lookup page or open-data portal, if you know it.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Data source type
+      options:
+        - "Open-data API (e.g. Socrata)"
+        - "County portal / website (no API)"
+        - "Not sure"
+  - type: dropdown
+    id: geo
+    attributes:
+      label: Does it include latitude/longitude?
+      options:
+        - "Yes"
+        - "No"
+        - "Not sure"
+  - type: input
+    id: example
+    attributes:
+      label: Example restaurant
+      description: A restaurant in that county we can test against (a Google Maps link helps).
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything you know — a numeric score vs placard-only, per-facility deep links, quirks, etc.

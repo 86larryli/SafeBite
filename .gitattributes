@@ -1,0 +1,6 @@
+# Normalize line endings to LF across platforms.
+* text=auto eol=lf
+
+# Captured API/HTML test fixtures are generated artifacts, not hand-written
+# source — keep them out of GitHub's language statistics and collapse in diffs.
+test/fixtures/** linguist-generated=true

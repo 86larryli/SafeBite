@@ -1,0 +1,146 @@
+/* SafeBite injected card — health inspection result on a Maps place page. */
+
+#safebite-card {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  font-family: Roboto, Arial, system-ui, sans-serif;
+  color: #1f2937;
+  overflow: hidden;
+}
+
+#safebite-card .safebite-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #0891b2;
+  color: #fff;
+}
+#safebite-card .safebite-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#safebite-card .safebite-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+#safebite-card .safebite-body { padding: 12px; }
+
+#safebite-card .safebite-placard {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+#safebite-card .safebite-placard::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#safebite-card .safebite-pass       { background: #dcfce7; color: #16a34a; }
+#safebite-card .safebite-conditional{ background: #fef3c7; color: #b45309; }
+#safebite-card .safebite-closed     { background: #fee2e2; color: #dc2626; }
+#safebite-card .safebite-unknown    { background: #f3f4f6; color: #6b7280; }
+
+#safebite-card .safebite-score {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+#safebite-card .safebite-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7280;
+}
+#safebite-card .safebite-violations {
+  margin-top: 10px;
+  font-size: 12px;
+}
+#safebite-card .safebite-violations summary {
+  cursor: pointer;
+  color: #374151;
+  font-weight: 600;
+}
+#safebite-card .safebite-violations li {
+  margin: 4px 0 0 2px;
+  color: #4b5563;
+  list-style: none;
+}
+#safebite-card .safebite-violations li.critical { color: #b91c1c; font-weight: 600; }
+#safebite-card .safebite-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0891b2;
+  text-decoration: none;
+}
+#safebite-card .safebite-link:hover { text-decoration: underline; }
+
+#safebite-card .safebite-note { font-size: 12px; color: #6b7280; }
+
+/* Past inspections — always-visible list of prior results (no violation detail). */
+#safebite-card .safebite-history-title {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+#safebite-card ul.safebite-history {
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 12px;
+}
+#safebite-card .safebite-hist {
+  display: flex;
+  align-items: center;
+  margin: 3px 0 0;
+  color: #4b5563;
+  list-style: none;
+}
+#safebite-card .safebite-hist::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+#safebite-card .safebite-hist-pass::before        { background: #16a34a; }
+#safebite-card .safebite-hist-conditional::before { background: #b45309; }
+#safebite-card .safebite-hist-closed::before      { background: #dc2626; }
+
+/* Tap-to-load affordance for scrape sources (San Mateo). */
+#safebite-card .safebite-load {
+  margin-top: 4px;
+  width: 100%;
+  padding: 8px 12px;
+  background: #0891b2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
